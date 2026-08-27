@@ -68,8 +68,8 @@ export default async function ClientsPage({
               <TextField name="city" label="Town / City" defaultValue="Nairobi" />
               <TextField name="county" label="County" defaultValue="Nairobi" />
               <SelectField name="source" label="How did they find us?" defaultValue="referral"
-                options={[["referral", "Referral"], ["website", "Website"], ["walk_in", "Walk-in"],
-                  ["phone", "Telephone"], ["repeat", "Repeat client"]]} />
+                options={[["referral", "Referral"], ["walk_in", "Walk-in"], ["phone", "Telephone"],
+                  ["repeat", "Repeat client"], ["other", "Other"]]} />
             </div>
             <TextArea name="address" label="Postal / physical address" rows={2} />
           </ModalForm>

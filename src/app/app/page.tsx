@@ -225,7 +225,7 @@ export default async function DashboardPage({
           action={<Link href="/app/leads" className="text-xs font-semibold text-brass-600 hover:underline">All enquiries</Link>}
         >
           {(leads.data ?? []).length === 0 ? (
-            <Empty title="No new enquiries" hint="Website enquiries land here first." />
+            <Empty title="No new enquiries" hint="New enquiries land here first." />
           ) : (
             <ul className="divide-y divide-ink-50">
               {(leads.data ?? []).map((l) => (

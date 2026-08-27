@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import * as icons from "lucide-react";
 import type { LucideProps } from "lucide-react";
-import { Menu, X, Scale, LogOut, Globe, ChevronDown } from "lucide-react";
+import { Menu, X, Scale, LogOut, ChevronDown } from "lucide-react";
 import { NAV, NAV_GROUPS } from "@/lib/nav";
 import { can, ROLE_LABEL, type Role } from "@/lib/types";
 import { Avatar } from "@/components/ui";
@@ -88,12 +88,6 @@ export default function Shell({
         <div className="flex-1 overflow-y-auto px-3 py-5">{nav}</div>
 
         <div className="border-t border-ink-800 p-3">
-          <Link
-            href="/"
-            className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-300 transition-colors hover:bg-ink-800 hover:text-white"
-          >
-            <Globe className="h-4 w-4" strokeWidth={1.8} /> Public website
-          </Link>
           <a
             href="/app/logout"
             className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-300 transition-colors hover:bg-ink-800 hover:text-white"
@@ -122,9 +116,6 @@ export default function Shell({
             </div>
             <div className="flex-1 overflow-y-auto px-3 py-5">{nav}</div>
             <div className="border-t border-ink-800 p-3">
-              <Link href="/" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-300">
-                <Globe className="h-4 w-4" /> Public website
-              </Link>
               <a href="/app/logout" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-ink-300">
                 <LogOut className="h-4 w-4" /> Sign out
               </a>
@@ -179,12 +170,6 @@ export default function Shell({
                     <p className="truncate text-xs text-ink-400">{user.email}</p>
                     <p className="mt-1 text-xs text-brass-600">{user.title ?? ROLE_LABEL[user.role]}</p>
                   </div>
-                  <Link
-                    href="/"
-                    className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-ink-700 hover:bg-ink-50"
-                  >
-                    <Globe className="h-4 w-4 text-ink-400" /> Public website
-                  </Link>
                   <a
                     href="/app/logout"
                     className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-rose-600 hover:bg-rose-50"

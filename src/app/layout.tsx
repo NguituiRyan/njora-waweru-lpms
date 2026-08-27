@@ -7,11 +7,12 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", dis
 
 export const metadata: Metadata = {
   title: {
-    default: "Njora Waweru & Associates — Advocates, Nairobi",
+    default: "Njora Waweru & Associates — Practice Management",
     template: "%s · Njora Waweru & Associates",
   },
   description:
-    "A Nairobi law firm offering a full range of legal services to commercial and private clients — conveyancing, litigation, banking & finance, family law, procurement and tax.",
+    "Legal practice management system for Njora Waweru & Associates, Advocates — matters, court diary, time recording, billing and client accounts.",
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

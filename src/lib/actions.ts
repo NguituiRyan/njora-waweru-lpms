@@ -437,6 +437,41 @@ export async function addTrustTransaction(_p: ActionState, fd: FormData): Promis
 
 /* ----------------------------------------------------------------- leads */
 
+/** Enquiries reach the firm by telephone, walk-in and referral — reception logs
+ *  them here so nothing is lost between the front desk and a fee earner. */
+export async function createLead(_p: ActionState, fd: FormData): Promise<ActionState> {
+  const user = await requirePermission("leads.view");
+
+  const name = String(fd.get("name") ?? "").trim();
+  const email = String(fd.get("email") ?? "").trim();
+  const phone = String(fd.get("phone") ?? "").trim();
+  const message = String(fd.get("message") ?? "").trim();
+
+  if (!name) return { error: "Enter the name of the person enquiring." };
+  if (!email && !phone) return { error: "Record either a phone number or an email address." };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { error: "That email address does not look right." };
+  }
+
+  const { error } = await db.from("lf_leads").insert({
+    name,
+    email: email || null,
+    phone: phone || null,
+    practice_area_id: String(fd.get("practice_area_id") ?? "") || null,
+    subject: String(fd.get("subject") ?? "") || "Enquiry",
+    message: message || null,
+    source: String(fd.get("source") ?? "phone"),
+    status: "new",
+    assigned_to: String(fd.get("assigned_to") ?? "") || null,
+  });
+  if (error) return { error: error.message };
+
+  await logActivity(user, "logged an enquiry", "lead", name);
+  revalidatePath("/app/leads");
+  revalidatePath("/app");
+  return { ok: true, message: "Enquiry logged." };
+}
+
 export async function updateLead(fd: FormData) {
   const user = await requirePermission("leads.view");
   const id = String(fd.get("lead_id"));

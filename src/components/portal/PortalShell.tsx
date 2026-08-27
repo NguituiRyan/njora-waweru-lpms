@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Scale, LogOut, Menu, X, LayoutDashboard, Briefcase, ReceiptText, FileText, MessageSquare, Globe } from "lucide-react";
+import { Scale, LogOut, Menu, X, LayoutDashboard, Briefcase, ReceiptText, FileText, MessageSquare } from "lucide-react";
 import { Avatar } from "@/components/ui";
 
 const LINKS = [
@@ -91,9 +91,7 @@ export default function PortalShell({
       <footer className="border-t border-ink-100 bg-white py-5">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 text-xs text-ink-400 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© {new Date().getFullYear()} Njora Waweru &amp; Associates · Nairobi</p>
-          <Link href="/" className="flex items-center gap-1.5 hover:text-brass-600">
-            <Globe className="h-3.5 w-3.5" /> Public website
-          </Link>
+          <p>Advocates · Commissioners for Oaths · Notaries Public</p>
         </div>
       </footer>
     </div>

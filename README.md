@@ -1,8 +1,9 @@
 # Njora Waweru & Associates — Legal Practice Management System
 
-A complete, end-to-end law firm system for a Nairobi practice: a public marketing
-website, a full practice management application for the firm's staff, and a secure
-client portal — all on one Next.js codebase and one Postgres database.
+An internal ERP for a Nairobi law practice: a full practice management application for
+the firm's staff plus a secure client portal, on one Next.js codebase and one Postgres
+database. There is no public-facing website — the system is for the firm and its clients
+only, and the root URL goes straight to sign-in.
 
 Modelled on the real firm at [njorawaweruadvocates.com](https://njorawaweruadvocates.com/)
 and on how commercial practice management systems (Clio, MyCase, PracticePanther) are
@@ -35,9 +36,6 @@ is redirected, not merely hidden from the menu; a client hitting `/app` is sent 
 
 ## What's in it
 
-**Public website** — home, about, seven practice-area pages, team (live from the
-database), and a contact page whose enquiry form writes a real lead into the CRM.
-
 **Practice management** (`/app`)
 
 - **Dashboard** — active matters, unbilled WIP, receivables, client-account balance, the
@@ -58,7 +56,8 @@ database), and a contact page whose enquiry form writes a real lead into the CRM
   withdrawal that would overdraw a client
 - **Documents** — register indexed by matter, with confidentiality and client-visibility
   flags
-- **Enquiries** — website leads through a pipeline to conversion into a client record
+- **Enquiries** — telephone, walk-in and referral enquiries logged at reception, moved
+  through a pipeline and converted into client records
 - **Messages, Team, Reports, Settings** — secure client correspondence, role permission
   matrix, realisation/utilisation analytics, firm profile and audit trail
 

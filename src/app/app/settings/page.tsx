@@ -61,7 +61,7 @@ export default async function SettingsPage() {
                     <p className="font-mono text-[.65rem] text-ink-400">/{a.slug}</p>
                   </div>
                   <span className={`badge ${a.is_active ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-ink-200 bg-ink-50 text-ink-400"}`}>
-                    {a.is_active ? "Live" : "Hidden"}
+                    {a.is_active ? "Active" : "Inactive"}
                   </span>
                 </li>
               ))}

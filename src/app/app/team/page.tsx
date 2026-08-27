@@ -41,7 +41,7 @@ export default async function TeamPage() {
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <Stat label="Staff accounts" value={String(staff.length)} tone="ink" />
         <Stat label="Client portal accounts" value={String(clients.length)} tone="brass" />
-        <Stat label="Advocates on the website" value={String(staff.filter((u) => u.show_on_website).length)} tone="green" />
+        <Stat label="Fee earners" value={String(staff.filter((u) => Number(u.hourly_rate) > 0).length)} tone="green" />
       </div>
 
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">

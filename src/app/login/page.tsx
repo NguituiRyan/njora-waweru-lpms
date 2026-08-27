@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, Scale } from "lucide-react";
+import { Scale } from "lucide-react";
 import { db } from "@/lib/supabase";
 import { getSession } from "@/lib/auth";
 import { ROLE_LABEL, type Role } from "@/lib/types";
@@ -40,21 +40,17 @@ export default async function LoginPage() {
     <div className="flex min-h-screen flex-col bg-parchment">
       <header className="border-b border-ink-800 bg-ink-900">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-3">
+          <span className="flex items-center gap-3">
             <span className="grid h-9 w-9 place-items-center rounded-md border border-brass-500/50 bg-brass-500/10">
               <Scale className="h-4 w-4 text-brass-400" strokeWidth={1.7} />
             </span>
             <span className="font-display text-base font-semibold text-white sm:text-lg">
               Njora Waweru <span className="text-brass-400">&amp;</span> Associates
             </span>
-          </Link>
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-ink-300 hover:text-brass-400"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Back to website</span>
-          </Link>
+          </span>
+          <p className="hidden text-xs uppercase tracking-[.16em] text-ink-400 sm:block">
+            Nairobi, Kenya
+          </p>
         </div>
       </header>
 

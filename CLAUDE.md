@@ -1,7 +1,11 @@
 # Njora Waweru & Associates — LPMS
 
-Legal practice management system for a Nairobi law firm: public website + staff
-practice-management app + client portal, on one Next.js codebase.
+Legal practice management ERP for a Nairobi law firm: staff practice-management app
+(`/app`) + client portal (`/portal`), on one Next.js codebase.
+
+There is **no public marketing site**. `/` redirects to `/app`, `/portal` or `/login`
+depending on the session, and the root layout sets `robots: noindex`. Do not reintroduce
+public pages; enquiries are captured inside the app instead of by a web form.
 
 ## Commands
 

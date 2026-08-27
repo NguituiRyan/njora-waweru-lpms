@@ -3,9 +3,9 @@ import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
 import { relative, titleCase } from "@/lib/format";
-import { convertLead, updateLead } from "@/lib/actions";
+import { convertLead, createLead, updateLead } from "@/lib/actions";
 import { Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
-import { Toolbar } from "@/components/app/Forms";
+import { ModalForm, SelectField, TextArea, TextField, Toolbar } from "@/components/app/Forms";
 
 export const dynamic = "force-dynamic";
 
@@ -19,10 +19,16 @@ export default async function LeadsPage({
   const user = await requirePermission("leads.view");
   const sp = await searchParams;
 
-  const { data: raw } = await db
-    .from("lf_leads")
-    .select("id,name,email,phone,subject,message,source,status,created_at,notes,lf_practice_areas(name),lf_users(full_name,colour)")
-    .order("created_at", { ascending: false });
+  const [{ data: raw }, { data: areas }, { data: staff }] = await Promise.all([
+    db.from("lf_leads")
+      .select("id,name,email,phone,subject,message,source,status,created_at,notes,lf_practice_areas(name),lf_users(full_name,colour)")
+      .order("created_at", { ascending: false }),
+    db.from("lf_practice_areas").select("id,name").eq("is_active", true).order("sort_order"),
+    db.from("lf_users").select("id,full_name").neq("role", "client").eq("is_active", true).order("sort_order"),
+  ]);
+
+  const areaOptions = (areas ?? []).map((a) => [a.id, a.name] as [string, string]);
+  const staffOptions = (staff ?? []).map((s) => [s.id, s.full_name] as [string, string]);
 
   type Lead = {
     id: string; name: string; email: string | null; phone: string | null;
@@ -50,8 +56,34 @@ export default async function LeadsPage({
     <>
       <PageHeader
         title="Enquiries"
-        subtitle="New business from the website, referrals and walk-ins"
-      />
+        subtitle="New business from telephone calls, walk-ins and referrals"
+      >
+        <ModalForm
+          trigger="Log enquiry"
+          title="Log an enquiry"
+          description="Record a new enquiry taken at reception or by an advocate."
+          action={createLead}
+          submitLabel="Log enquiry"
+        >
+          <TextField name="name" label="Name" required placeholder="e.g. Anthony Mwangi Kariuki" />
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <TextField name="phone" label="Phone" placeholder="+254 7xx xxx xxx" />
+            <TextField name="email" label="Email" type="email" />
+          </div>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <SelectField name="source" label="How did they reach us?" defaultValue="phone"
+              options={[["phone", "Telephone"], ["walk_in", "Walk-in"], ["referral", "Referral"],
+                ["email", "Email"], ["linkedin", "LinkedIn"], ["other", "Other"]]} />
+            <SelectField name="practice_area_id" label="Practice area" options={areaOptions}
+              placeholder="Not yet clear" />
+          </div>
+          <TextField name="subject" label="Subject" placeholder="e.g. Charge over commercial property" />
+          <TextArea name="message" label="What do they need?" rows={4}
+            placeholder="A short note of what the caller described." />
+          <SelectField name="assigned_to" label="Refer to" options={staffOptions}
+            placeholder="Unassigned for now" />
+        </ModalForm>
+      </PageHeader>
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Stat label="Total enquiries" value={String(all.length)} tone="ink" />
@@ -71,7 +103,7 @@ export default async function LeadsPage({
 
       {rows.length === 0 ? (
         <Panel><Empty title="No enquiries match those filters"
-          hint="Enquiries submitted on the public website land here automatically." /></Panel>
+          hint="Log an enquiry when someone calls or walks in." /></Panel>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           {rows.map((l) => (
