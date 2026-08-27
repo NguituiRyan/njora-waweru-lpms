@@ -2,7 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { fdate, kes, num, titleCase } from "@/lib/format";
+import { fdate, kes, num, titleCase, todayNairobi } from "@/lib/format";
 import { addExpense, logTime } from "@/lib/actions";
 import { Avatar, Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
 import { BarsChart } from "@/components/app/Charts";
@@ -94,7 +94,7 @@ export default async function TimePage({
             <ModalForm trigger="Log time" title="Record time" action={logTime} submitLabel="Save entry">
               <SelectField name="matter_id" label="Matter" options={matterOptions} required placeholder="Select a matter…" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <TextField name="work_date" label="Date" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} />
+                <TextField name="work_date" label="Date" type="date" required defaultValue={todayNairobi()} />
                 <TextField name="hours" label="Hours" type="number" step="0.25" required placeholder="1.5" />
               </div>
               <SelectField name="activity" label="Activity" options={ACTIVITY_OPTIONS} defaultValue="drafting" />
@@ -104,7 +104,7 @@ export default async function TimePage({
             <ModalForm trigger="Disbursement" title="Record a disbursement" action={addExpense} submitLabel="Save">
               <SelectField name="matter_id" label="Matter" options={matterOptions} required placeholder="Select a matter…" />
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <TextField name="expense_date" label="Date" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} />
+                <TextField name="expense_date" label="Date" type="date" required defaultValue={todayNairobi()} />
                 <TextField name="amount" label="Amount (KES)" type="number" step="0.01" required />
               </div>
               <SelectField name="category" label="Category" options={EXPENSE_OPTIONS} defaultValue="court_filing" />

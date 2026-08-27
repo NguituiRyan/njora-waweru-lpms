@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
-import { fdate, relative, titleCase } from "@/lib/format";
+import { fdate, relative, titleCase, todayNairobi } from "@/lib/format";
 import { createTask, toggleTask } from "@/lib/actions";
 import { Avatar, Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
 import { ModalForm, SelectField, TextArea, TextField, Toolbar } from "@/components/app/Forms";
@@ -24,7 +24,7 @@ export default async function TasksPage({
 }) {
   const user = await requirePermission("tasks.view");
   const sp = await searchParams;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayNairobi();
 
   const [{ data: raw }, { data: matters }, { data: staff }] = await Promise.all([
     db.from("lf_tasks")

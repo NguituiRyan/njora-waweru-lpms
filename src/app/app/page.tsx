@@ -3,7 +3,7 @@ import { ArrowRight, Gavel, TriangleAlert } from "lucide-react";
 import { db } from "@/lib/supabase";
 import { requireStaff } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { kes, fdate, ftime, relative, titleCase, daysUntil } from "@/lib/format";
+import { kes, fdate, ftime, relative, titleCase, daysUntil, todayNairobi, nairobiHour } from "@/lib/format";
 import { Avatar, Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
 import { DonutChart } from "@/components/app/Charts";
 
@@ -19,7 +19,7 @@ export default async function DashboardPage({
   const { denied } = await searchParams;
 
   const in21Days = new Date(Date.now() + 21 * 86_400_000).toISOString();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayNairobi();
 
   const [
     matters,
@@ -290,7 +290,7 @@ export default async function DashboardPage({
 }
 
 function greeting() {
-  const h = new Date().getHours();
+  const h = nairobiHour();
   if (h < 12) return "morning";
   if (h < 17) return "afternoon";
   return "evening";

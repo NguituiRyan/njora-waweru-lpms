@@ -3,7 +3,7 @@ import { Landmark, TriangleAlert } from "lucide-react";
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { fdate, kes, titleCase } from "@/lib/format";
+import { fdate, kes, titleCase, todayNairobi } from "@/lib/format";
 import { addTrustTransaction } from "@/lib/actions";
 import { Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
 import { ModalForm, SelectField, TextArea, TextField, Toolbar } from "@/components/app/Forms";
@@ -88,7 +88,7 @@ export default async function TrustPage({
               <TextField name="amount" label="Amount (KES)" type="number" step="0.01" required />
             </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <TextField name="txn_date" label="Date" type="date" required defaultValue={new Date().toISOString().slice(0, 10)} />
+              <TextField name="txn_date" label="Date" type="date" required defaultValue={todayNairobi()} />
               <SelectField name="method" label="Method" defaultValue="bank_transfer"
                 options={[["bank_transfer", "Bank transfer"], ["mpesa", "M-Pesa"],
                   ["cheque", "Cheque"], ["cash", "Cash"], ["rtgs", "RTGS"]]} />

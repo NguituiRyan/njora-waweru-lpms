@@ -4,7 +4,7 @@ import { ArrowLeft, Printer, Scale } from "lucide-react";
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { fdate, kes, num, titleCase } from "@/lib/format";
+import { fdate, kes, num, titleCase, todayNairobi } from "@/lib/format";
 import { recordPayment, setInvoiceStatus } from "@/lib/actions";
 import { Badge, Empty, Panel } from "@/components/ui";
 import { ModalForm, SelectField, TextArea, TextField } from "@/components/app/Forms";
@@ -64,7 +64,7 @@ export default async function InvoiceDetail({ params }: { params: Promise<{ id: 
                 <input type="hidden" name="invoice_id" value={id} />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <TextField name="payment_date" label="Date received" type="date" required
-                    defaultValue={new Date().toISOString().slice(0, 10)} />
+                    defaultValue={todayNairobi()} />
                   <TextField name="amount" label="Amount (KES)" type="number" step="0.01" required
                     defaultValue={balance.toFixed(2)} />
                 </div>

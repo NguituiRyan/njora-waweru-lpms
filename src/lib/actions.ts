@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "./supabase";
 import { getSession, requireStaff, requirePermission, logActivity } from "./auth";
+import { todayNairobi } from "./format";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
 
@@ -89,7 +90,7 @@ export async function updateMatterStatus(fd: FormData) {
   const id = String(fd.get("matter_id"));
   const status = String(fd.get("status"));
   const patch: Record<string, unknown> = { status };
-  if (status === "closed") patch.closed_on = new Date().toISOString().slice(0, 10);
+  if (status === "closed") patch.closed_on = todayNairobi();
 
   await db.from("lf_matters").update(patch).eq("id", id);
   const { data } = await db.from("lf_matters").select("file_ref").eq("id", id).maybeSingle();
@@ -117,7 +118,7 @@ export async function logTime(_p: ActionState, fd: FormData): Promise<ActionStat
   const { error } = await db.from("lf_time_entries").insert({
     matter_id,
     user_id: user.id,
-    work_date: String(fd.get("work_date") ?? new Date().toISOString().slice(0, 10)),
+    work_date: String(fd.get("work_date") ?? todayNairobi()),
     hours,
     activity: String(fd.get("activity") ?? "drafting"),
     description: String(fd.get("description") ?? "") || null,
@@ -142,7 +143,7 @@ export async function addExpense(_p: ActionState, fd: FormData): Promise<ActionS
   const { error } = await db.from("lf_expenses").insert({
     matter_id,
     user_id: user.id,
-    expense_date: String(fd.get("expense_date") ?? new Date().toISOString().slice(0, 10)),
+    expense_date: String(fd.get("expense_date") ?? todayNairobi()),
     category: String(fd.get("category") ?? "other"),
     description: String(fd.get("description") ?? "") || null,
     amount,
@@ -276,13 +277,16 @@ export async function generateInvoice(_p: ActionState, fd: FormData): Promise<Ac
   const total = fees + disb + vat;
 
   const invoice_no = await nextNumber("lf_invoices", "invoice_no", `INV-${new Date().getFullYear()}-`);
-  const due = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+  // 30 days from today's Nairobi calendar date, as pure calendar arithmetic
+  const dueDate = new Date(`${todayNairobi()}T12:00:00Z`);
+  dueDate.setUTCDate(dueDate.getUTCDate() + 30);
+  const due = dueDate.toISOString().slice(0, 10);
 
   const { data: invoice, error } = await db.from("lf_invoices").insert({
     invoice_no,
     client_id: matter.client_id,
     matter_id,
-    issue_date: new Date().toISOString().slice(0, 10),
+    issue_date: todayNairobi(),
     due_date: due,
     status: "draft",
     fees_total: fees,
@@ -360,7 +364,7 @@ export async function recordPayment(_p: ActionState, fd: FormData): Promise<Acti
     receipt_no,
     invoice_id,
     client_id: inv.client_id,
-    payment_date: String(fd.get("payment_date") ?? new Date().toISOString().slice(0, 10)),
+    payment_date: String(fd.get("payment_date") ?? todayNairobi()),
     amount,
     method: String(fd.get("method") ?? "mpesa"),
     reference: String(fd.get("reference") ?? "") || null,
@@ -402,7 +406,7 @@ export async function addTrustTransaction(_p: ActionState, fd: FormData): Promis
   const { error } = await db.from("lf_trust_transactions").insert({
     client_id,
     matter_id: String(fd.get("matter_id") ?? "") || null,
-    txn_date: String(fd.get("txn_date") ?? new Date().toISOString().slice(0, 10)),
+    txn_date: String(fd.get("txn_date") ?? todayNairobi()),
     direction,
     type: String(fd.get("type") ?? (direction === "in" ? "deposit" : "withdrawal")),
     amount,

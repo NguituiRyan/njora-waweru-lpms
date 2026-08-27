@@ -4,7 +4,7 @@ import { ArrowLeft, Gavel, Clock, Receipt, FileText, StickyNote, CircleCheck } f
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { fdate, fdatetime, kes, num, titleCase, relative } from "@/lib/format";
+import { fdate, fdatetime, kes, num, titleCase, relative, todayNairobi } from "@/lib/format";
 import { addHearing, generateInvoice, logTime, addExpense, updateMatterStatus, toggleTask } from "@/lib/actions";
 import { Avatar, Badge, Empty, Field, Panel, Stat } from "@/components/ui";
 import { ModalForm, SelectField, TextArea, TextField, CheckField } from "@/components/app/Forms";
@@ -119,7 +119,7 @@ export default async function MatterDetail({ params }: { params: Promise<{ id: s
                 <input type="hidden" name="matter_id" value={id} />
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <TextField name="work_date" label="Date" type="date" required
-                    defaultValue={new Date().toISOString().slice(0, 10)} />
+                    defaultValue={todayNairobi()} />
                   <TextField name="hours" label="Hours" type="number" step="0.25" required placeholder="1.5" />
                 </div>
                 <SelectField name="activity" label="Activity" options={ACTIVITY_OPTIONS} defaultValue="drafting" />
@@ -295,7 +295,7 @@ export default async function MatterDetail({ params }: { params: Promise<{ id: s
                   <input type="hidden" name="matter_id" value={id} />
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <TextField name="expense_date" label="Date" type="date" required
-                      defaultValue={new Date().toISOString().slice(0, 10)} />
+                      defaultValue={todayNairobi()} />
                     <TextField name="amount" label="Amount (KES)" type="number" step="0.01" required />
                   </div>
                   <SelectField name="category" label="Category" options={EXPENSE_OPTIONS} defaultValue="court_filing" />

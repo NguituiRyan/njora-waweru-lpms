@@ -2,7 +2,7 @@ import Link from "next/link";
 import { db } from "@/lib/supabase";
 import { requirePermission } from "@/lib/auth";
 import { can } from "@/lib/types";
-import { fdate, kes, daysUntil } from "@/lib/format";
+import { fdate, kes, daysUntil, todayNairobi } from "@/lib/format";
 import { generateInvoice } from "@/lib/actions";
 import { Badge, Empty, PageHeader, Panel, Stat } from "@/components/ui";
 import { TrendChart } from "@/components/app/Charts";
@@ -17,7 +17,7 @@ export default async function BillingPage({
 }) {
   const user = await requirePermission("billing.view");
   const sp = await searchParams;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayNairobi();
 
   const [{ data: rawInv }, { data: payments }, { data: billable }] = await Promise.all([
     db.from("lf_invoices")
