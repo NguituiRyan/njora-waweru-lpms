@@ -358,6 +358,18 @@ export async function recordPayment(_p: ActionState, fd: FormData): Promise<Acti
     .select("id,invoice_no,client_id,total,amount_paid").eq("id", invoice_id).maybeSingle();
   if (!inv) return { error: "Fee note not found." };
 
+  // A fee note may not be over-receipted. Money beyond the balance belongs in
+  // the client account, not against the bill.
+  const balance = Number(inv.total) - Number(inv.amount_paid);
+  if (balance <= 0.5) {
+    return { error: `${inv.invoice_no} is already settled in full.` };
+  }
+  if (amount > balance + 0.5) {
+    return {
+      error: `That exceeds the outstanding balance of KES ${balance.toLocaleString("en-KE", { minimumFractionDigits: 2 })}. Receipt the balance here and post any excess to the client account.`,
+    };
+  }
+
   const receipt_no = await nextNumber("lf_payments", "receipt_no", `RCT-${new Date().getFullYear()}-`);
 
   const { error } = await db.from("lf_payments").insert({
